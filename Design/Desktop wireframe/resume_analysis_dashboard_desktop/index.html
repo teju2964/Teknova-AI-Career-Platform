@@ -1,0 +1,735 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analysis Results — TekNova</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#38BDF8',
+        'on-accent': '#001E2C',
+        'accent-container': '#E3F3FF',
+        'on-accent-container': '#004C69',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D9E2FF',
+        'light-on-primary-container': '#0D1B36',
+        'light-secondary': '#5427E6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5DEFF',
+        'light-on-secondary-container': '#1B0063',
+        'light-tertiary': '#00668A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C4E7FF',
+        'light-on-tertiary-container': '#001E2C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#1E293B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#14213D',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B9C6EA',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-warning': '#EA580C',
+        'light-on-warning': '#212121',
+        'light-warning-container': '#FFEDD5',
+        'light-on-warning-container': '#7C2D12',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Fixed Collapsible Left Sidebar -->
+    <aside id="app-sidebar" class="w-[260px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col justify-between p-gutter-md gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <a href="../home-assistant-desktop/HomeAssistantDesktop.html" class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcxJaM-hpxys54Fqq-WI-lG25mDYYIdb4oexVBtkQbL50EXOD3RdsV6pYffvZYuan_zghn2QeAu0RwCX_g1azOxpT9CM-GH5brw7-wMmXU53OedtM7Jtgh_5ccXnq11S1DNSHC3rMKrsZH10Ae5MOUqnI2BBAych1P22-wP-XW22DbsLZZxPl8k1E2KDdME5-rubuDfRQVhON1lsMwgOgerH55vMhfkGbzyyxNdJxnw5u8pS4F_PcbyKvW" alt="TekNova logo" class="w-8 h-8 rounded-md object-cover shrink-0">
+            <span data-design-text-token="title-md" class="sidebar-label font-headline text-title-md text-light-primary">TekNova</span>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../ai-chat-desktop/AiChatDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="sidebar-label" data-design-text-token="label-md">New Chat</span>
+          </a>
+          <div class="sidebar-label relative flex items-center">
+            <span class="material-symbols-outlined text-[16px] text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search History" aria-label="Search History" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-9 pr-gutter-sm py-1.5 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-accent focus:outline-none">
+          </div>
+        </div>
+
+        <nav aria-label="Tools" class="flex flex-col gap-1">
+          <span class="sidebar-label px-gutter-sm font-label text-label-sm text-light-outline uppercase">Tools</span>
+          <a href="../home-assistant-desktop/HomeAssistantDesktop.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span class="sidebar-label">Resume Analyzer</span>
+          </a>
+          <a href="#job-recommendations" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+            <span class="sidebar-label">Job Recommendations</span>
+          </a>
+          <a href="#skill-gap" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md bg-light-primary-container/60 text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="sidebar-label">Skill Gap Analyzer</span>
+          </a>
+          <a href="#suggestions" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_document</span>
+            <span class="sidebar-label">Resume Builder</span>
+          </a>
+          <a href="../ai-chat-desktop/AiChatDesktop.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+            <span class="sidebar-label">AI Career Assistant</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-label flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm font-label text-label-sm text-light-outline uppercase">Recent History</span>
+            <a href="../ai-chat-desktop/AiChatDesktop.html" class="px-gutter-sm py-1.5 rounded hover:bg-light-surface-container font-body text-body-sm text-light-on-surface-variant">AI/ML Engineer Skill Gap</a>
+            <a href="../ai-chat-desktop/AiChatDesktop.html" class="px-gutter-sm py-1.5 rounded hover:bg-light-surface-container font-body text-body-sm text-light-on-surface-variant">Python Developer ATS Review</a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm font-label text-label-sm text-light-outline uppercase">Recent Uploaded Resumes</span>
+            <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html" class="flex items-center gap-1.5 px-gutter-sm py-1 rounded hover:bg-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[15px] text-light-secondary shrink-0" aria-hidden="true">picture_as_pdf</span>
+              <span>Alex_Rivera_Resume.pdf</span>
+            </a>
+            <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html" class="flex items-center gap-1.5 px-gutter-sm py-1 rounded hover:bg-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[15px] text-light-tertiary shrink-0" aria-hidden="true">article</span>
+              <span>Alex_Rivera_ML_CV.docx</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm font-label text-label-sm text-light-outline uppercase">Previous Analysis Reports</span>
+            <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html" class="flex items-center justify-between px-gutter-sm py-1 rounded hover:bg-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+              <span>ATS Report</span>
+              <span class="font-mono text-label-sm text-light-on-success-container bg-light-success-container px-1.5 py-0.5 rounded-full tabular-nums">84/100</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Profile & Account Section with Dropdown -->
+      <div class="relative pt-gutter-md border-t border-light-outline-variant">
+        <div id="profile-dropdown-menu" class="hidden absolute bottom-full left-0 right-0 mb-2 bg-light-surface border border-light-outline-variant rounded-lg shadow-lg p-1.5 flex flex-col gap-0.5 z-30">
+          <a href="../profile-settings-desktop/ProfileSettingsDesktop.html#profile" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>My Profile</a>
+          <a href="../profile-settings-desktop/ProfileSettingsDesktop.html#profile" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>Edit Profile</a>
+          <a href="../profile-settings-desktop/ProfileSettingsDesktop.html#settings" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">settings</span>Account Settings</a>
+          <a href="../profile-settings-desktop/ProfileSettingsDesktop.html#change-password" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">key</span>Change Password</a>
+          <a href="../profile-settings-desktop/ProfileSettingsDesktop.html#resumes" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">folder</span>My Uploaded Resumes</a>
+          <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">assessment</span>My Saved Reports</a>
+          <a href="../ai-chat-desktop/AiChatDesktop.html" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">help</span>Help and Support</a>
+          <div class="my-1 border-t border-light-outline-variant"></div>
+          <a href="../login-desktop/LoginDesktop.html" onclick="return confirm(&#39;Are you sure you want to log out of TekNova?&#39;)" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-error-container/50 font-label text-label-sm text-light-error"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>Logout</a>
+        </div>
+
+        <button id="profile-menu-btn" type="button" onclick="document.getElementById(&#39;profile-dropdown-menu&#39;).classList.toggle(&#39;hidden&#39;)" aria-expanded="false" class="w-full flex items-center justify-between gap-2 p-1.5 rounded-md hover:bg-light-surface-container transition-colors">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHFaBv6nR9qs6OmVVlL0q-XupjCP8qVUr5Rhzy0Ot_sY6PPf7JVQlWuvBA1PkhE9N5g5tGBndy-vXYLB4hRVRmib4KfIJE9XrUUSKlfAibPRKWxuLYlJWsJSgDLl5Xy9o_4gZFgXPTsefru4mV5Djl6xhRoEnXatfkMqilg2_Vwo06KbLUY_8XNCNIeLV3-LL9wnZ-B3_OoHP7IBiQOHRNBPG_JPSgos9819mb35yCtKD8KHlK" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+            <div class="sidebar-label flex flex-col text-left min-w-0">
+              <span class="font-title text-title-sm text-light-on-surface truncate">Alex Rivera</span>
+              <span class="font-body text-body-sm text-light-outline truncate">alex.rivera@teknova.ai</span>
+            </div>
+          </div>
+          <span class="sidebar-label material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- One-Page Resume Analysis Dashboard -->
+    <main class="flex-1 min-h-[1024px] p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+        <!-- Top Header Bar -->
+        <header class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">description</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Alex_Rivera_Resume_2026.pdf</h1>
+                <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                  Analysis Completed
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Analyzed 2 minutes ago • Target Track: AI/ML &amp; Python Engineering</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="../home-assistant-desktop/HomeAssistantDesktop.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container font-label text-label-md text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+              <span>Re-upload Resume</span>
+            </a>
+            <button id="download-report-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Download Report</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="download-toast" role="status" class="hidden rounded-md bg-light-success-container text-light-on-success-container px-gutter-md py-gutter-sm font-body text-body-sm">
+          Report summary prepared for Alex_Rivera_Resume_2026.pdf.
+        </div>
+
+        <!-- SECTION A: RESUME OVERVIEW -->
+        <section aria-label="Resume Overview" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Resume Overview</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Overall ATS Score -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface-variant">Overall ATS Score</span>
+                <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">84<span class="text-title-md text-light-outline">/100</span></span>
+                <span class="font-body text-body-sm text-light-on-success-container">Strong formatting</span>
+              </div>
+              <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#E2E8F0" stroke-width="6"></circle>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#14213D" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="26.14" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
+              </svg>
+            </article>
+
+            <!-- Skill Match Percentage -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface-variant">Skill Match</span>
+                <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">78%</span>
+                <span class="font-body text-body-sm text-light-secondary">AI/ML &amp; Python</span>
+              </div>
+              <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#E2E8F0" stroke-width="6"></circle>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#5427E6" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="35.94" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
+              </svg>
+            </article>
+
+            <!-- Total Skills Identified -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface-variant">Skills Identified</span>
+                <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">18</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">6 core, 12 tools</span>
+              </div>
+              <div class="w-12 h-12 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">psychology</span>
+              </div>
+            </article>
+
+            <!-- Recommended Job Roles -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface-variant">Recommended Roles</span>
+                <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">7</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Top match: 92%</span>
+              </div>
+              <div class="w-12 h-12 rounded-full bg-light-success-container text-light-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">work_outline</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION B: RESUME ANALYSIS -->
+        <section aria-label="Resume Analysis" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Extracted Resume Profile</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+            <article class="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface mb-1">Professional Summary</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Software &amp; Machine Learning Engineer with 3+ years of experience building scalable Python data pipelines, FastAPI microservices, and NLP classification models. Proven track record reducing inference latency by 38% and shipping production analytics dashboards.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div>
+                  <h4 class="font-title text-title-sm text-light-on-surface mb-2">Programming Languages</h4>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">Python</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">SQL</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">TypeScript</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">Bash</span>
+                  </div>
+                </div>
+                <div>
+                  <h4 class="font-title text-title-sm text-light-on-surface mb-2">Frameworks &amp; Tools</h4>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">PyTorch</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">Scikit-learn</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">FastAPI</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">Pandas</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">Docker</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface">PostgreSQL</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant">
+                <h4 class="font-title text-title-sm text-light-on-surface mb-2">Technical Skills</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant">Machine Learning, REST APIs, Data Modeling, ETL Pipelines, Unit Testing, Git CI/CD, Feature Engineering, NLP</p>
+              </div>
+            </article>
+
+            <article class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface mb-1">Education</h3>
+                <p class="font-title text-title-sm text-light-on-surface">B.S. in Computer Science</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">University of Washington • 2019 – 2023</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant">
+                <h3 class="font-title text-title-md text-light-on-surface mb-2">Experience &amp; Internships</h3>
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li>
+                    <p class="font-title text-title-sm text-light-on-surface">ML Software Engineer • DataPulse</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">2023 – Present • Built Python/FastAPI inference services</p>
+                  </li>
+                  <li>
+                    <p class="font-title text-title-sm text-light-on-surface">Data Science Intern • CloudMetrics</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Summer 2022 • Automated SQL &amp; Pandas reporting</p>
+                  </li>
+                </ul>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant">
+                <h3 class="font-title text-title-md text-light-on-surface mb-1">Projects &amp; Certifications</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">• Semantic Resume Matcher (PyTorch + FAISS)</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">• AWS Certified Cloud Practitioner (2024)</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION C: SKILL GAP ANALYSIS -->
+        <section id="skill-gap" aria-label="Skill Gap Analysis" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Skill Gap Analysis</h2>
+            <span class="font-label text-label-md text-light-on-surface-variant">Benchmarked against Senior AI/ML &amp; Python roles</span>
+          </div>
+
+          <!-- Skill Coverage Chart -->
+          <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-light-on-surface">Skill Coverage Ratio</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">14 Matched (78%) vs 4 Missing (22%)</span>
+            </div>
+            <div class="w-full h-4 rounded-full bg-light-warning-container overflow-hidden flex">
+              <div class="h-full bg-light-success" style="width: 78%;" title="Matched Skills 78%"></div>
+            </div>
+            <div class="flex items-center gap-gutter-lg text-body-sm">
+              <span class="inline-flex items-center gap-1.5 text-light-on-surface-variant"><span class="w-3 h-3 rounded-full bg-light-success"></span>Matched Skills (78%)</span>
+              <span class="inline-flex items-center gap-1.5 text-light-on-surface-variant"><span class="w-3 h-3 rounded-full bg-light-warning"></span>Missing Skills (22%)</span>
+            </div>
+          </article>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Matched Skills Card -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">Matched Skills</h3>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                  14 Present
+                </span>
+              </header>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>Python</span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>PyTorch</span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>SQL</span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>FastAPI</span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>Scikit-learn</span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>Docker</span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>Pandas</span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>PostgreSQL</span>
+              </div>
+            </article>
+
+            <!-- Missing Skills Card -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">Missing Skills</h3>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                  4 Gaps Found
+                </span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="p-gutter-sm rounded-md bg-light-warning-container/40 border border-light-outline-variant">
+                  <span class="font-title text-title-sm text-light-on-warning-container">Kubernetes</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Required by 68% of AI/ML Engineer postings for scaling model serving clusters.</p>
+                </li>
+                <li class="p-gutter-sm rounded-md bg-light-warning-container/40 border border-light-outline-variant">
+                  <span class="font-title text-title-sm text-light-on-warning-container">MLflow / MLOps</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Critical for experiment tracking, model versioning, and automated retraining.</p>
+                </li>
+                <li class="p-gutter-sm rounded-md bg-light-warning-container/40 border border-light-outline-variant">
+                  <span class="font-title text-title-sm text-light-on-warning-container">Apache Spark</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Key for distributed feature engineering in Data Scientist &amp; ML roles.</p>
+                </li>
+                <li class="p-gutter-sm rounded-md bg-light-warning-container/40 border border-light-outline-variant">
+                  <span class="font-title text-title-sm text-light-on-warning-container">LangChain / RAG Evaluation</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">High-demand skill for modern LLM application and retrieval pipelines.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION D: PERSONALIZED JOB RECOMMENDATIONS -->
+        <section id="job-recommendations" aria-label="Personalized Job Recommendations" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Personalized Job Recommendations</h2>
+            <!-- Job Filters -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <select id="filter-role" aria-label="Filter by role" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+                <option value="all">All Roles</option>
+                <option value="AI/ML Engineer">AI/ML Engineer</option>
+                <option value="Python Developer">Python Developer</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                <option value="Software Developer">Software Developer</option>
+                <option value="Business Analyst">Business Analyst</option>
+              </select>
+              <select id="filter-location" aria-label="Filter by location" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+                <option value="all">All Locations</option>
+                <option value="San Francisco, CA">San Francisco, CA</option>
+                <option value="Seattle, WA">Seattle, WA</option>
+                <option value="New York, NY">New York, NY</option>
+                <option value="Austin, TX">Austin, TX</option>
+              </select>
+              <select id="filter-exp" aria-label="Filter by experience" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+                <option value="all">Any Experience</option>
+                <option value="Entry">0–2 yrs</option>
+                <option value="Mid">2–4 yrs</option>
+                <option value="Senior">4+ yrs</option>
+              </select>
+              <select id="filter-type" aria-label="Filter by work type" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+                <option value="all">Remote / Hybrid / On-site</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <article class="job-card bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md" data-role="AI/ML Engineer" data-location="San Francisco, CA" data-exp="Mid" data-type="Remote">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-title text-title-sm text-light-on-surface">AI/ML Engineer</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">VectorScale Labs</p>
+                  </div>
+                  <span class="font-mono text-label-sm bg-light-success-container text-light-on-success-container px-2.5 py-1 rounded-full tabular-nums">92% Match</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Python • PyTorch • FastAPI • Docker</p>
+                <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
+                  <span>San Francisco, CA</span><span>•</span><span>Remote</span><span>•</span><span>2–4 yrs</span>
+                </div>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
+            </article>
+
+            <article class="job-card bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md" data-role="Python Developer" data-location="Seattle, WA" data-exp="Mid" data-type="Hybrid">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-title text-title-sm text-light-on-surface">Python Developer</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Northstar Cloud</p>
+                  </div>
+                  <span class="font-mono text-label-sm bg-light-success-container text-light-on-success-container px-2.5 py-1 rounded-full tabular-nums">89% Match</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Python • FastAPI • PostgreSQL • CI/CD</p>
+                <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
+                  <span>Seattle, WA</span><span>•</span><span>Hybrid</span><span>•</span><span>2–4 yrs</span>
+                </div>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
+            </article>
+
+            <article class="job-card bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md" data-role="Machine Learning Engineer" data-location="New York, NY" data-exp="Mid" data-type="Hybrid">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-title text-title-sm text-light-on-surface">Machine Learning Engineer</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">FinSight Analytics</p>
+                  </div>
+                  <span class="font-mono text-label-sm bg-light-success-container text-light-on-success-container px-2.5 py-1 rounded-full tabular-nums">86% Match</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">PyTorch • Scikit-learn • SQL • Kubernetes</p>
+                <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
+                  <span>New York, NY</span><span>•</span><span>Hybrid</span><span>•</span><span>2–4 yrs</span>
+                </div>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
+            </article>
+
+            <article class="job-card bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md" data-role="Data Scientist" data-location="Austin, TX" data-exp="Mid" data-type="Remote">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-title text-title-sm text-light-on-surface">Data Scientist</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">MetricFlow AI</p>
+                  </div>
+                  <span class="font-mono text-label-sm bg-light-primary-container text-light-on-primary-container px-2.5 py-1 rounded-full tabular-nums">82% Match</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Python • Pandas • SQL • Spark</p>
+                <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
+                  <span>Austin, TX</span><span>•</span><span>Remote</span><span>•</span><span>2–4 yrs</span>
+                </div>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
+            </article>
+
+            <article class="job-card bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md" data-role="Data Analyst" data-location="Seattle, WA" data-exp="Entry" data-type="On-site">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-title text-title-sm text-light-on-surface">Data Analyst</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Cascade Commerce</p>
+                  </div>
+                  <span class="font-mono text-label-sm bg-light-primary-container text-light-on-primary-container px-2.5 py-1 rounded-full tabular-nums">80% Match</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">SQL • Python • Pandas • BI Dashboards</p>
+                <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
+                  <span>Seattle, WA</span><span>•</span><span>On-site</span><span>•</span><span>0–2 yrs</span>
+                </div>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
+            </article>
+
+            <article class="job-card bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md" data-role="Software Developer" data-location="San Francisco, CA" data-exp="Mid" data-type="Remote">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-title text-title-sm text-light-on-surface">Software Developer</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">BridgeCore Systems</p>
+                  </div>
+                  <span class="font-mono text-label-sm bg-light-primary-container text-light-on-primary-container px-2.5 py-1 rounded-full tabular-nums">79% Match</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Python • TypeScript • REST APIs • Docker</p>
+                <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
+                  <span>San Francisco, CA</span><span>•</span><span>Remote</span><span>•</span><span>2–4 yrs</span>
+                </div>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
+            </article>
+
+            <article class="job-card bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md" data-role="Business Analyst" data-location="New York, NY" data-exp="Senior" data-type="Hybrid">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-title text-title-sm text-light-on-surface">Business Analyst</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Summit Strategy Group</p>
+                  </div>
+                  <span class="font-mono text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums">74% Match</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">SQL • Data Modeling • Stakeholder Reporting</p>
+                <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
+                  <span>New York, NY</span><span>•</span><span>Hybrid</span><span>•</span><span>4+ yrs</span>
+                </div>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION E: PREFERRED JOB ROLES & SECTION F: RESUME IMPROVEMENT SUGGESTIONS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+          <!-- SECTION E: PREFERRED JOB ROLES -->
+          <section aria-label="Preferred Job Roles" class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Preferred Job Roles</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Select multiple target roles and work preferences to tune recommendations.</p>
+            </div>
+            <div id="preferred-roles-list" class="flex flex-wrap gap-2">
+              <button type="button" class="role-pill px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">AI/ML Engineer</button>
+              <button type="button" class="role-pill px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Python Developer</button>
+              <button type="button" class="role-pill px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Data Analyst</button>
+              <button type="button" class="role-pill px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Data Scientist</button>
+              <button type="button" class="role-pill px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Software Engineer</button>
+              <button type="button" class="role-pill px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Business Analyst</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface">Preferred Locations</span>
+                <input type="text" value="San Francisco, Seattle, Remote" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface">Work Preference</span>
+                <select class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+                  <option selected>Remote &amp; Hybrid</option>
+                  <option>Remote Only</option>
+                  <option>Hybrid</option>
+                  <option>On-site</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- SECTION F: RESUME IMPROVEMENT SUGGESTIONS -->
+          <section id="suggestions" aria-label="Resume Improvement Suggestions" class="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Resume Improvement Suggestions</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Actionable steps to boost your ATS score from 84 to 94+.</p>
+              </div>
+              <a href="../resume-editor-desktop/ResumeEditorDesktop.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:opacity-95">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span>Automatically Improve My Resume</span>
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <h3 class="font-title text-title-sm text-light-on-surface mb-1">Skills to Learn</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Kubernetes, MLflow, Apache Spark, RAG Evaluation</p>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <h3 class="font-title text-title-sm text-light-on-surface mb-1">Keywords to Add</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Model Serving, Latency Optimization, CI/CD, Vector Search</p>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <h3 class="font-title text-title-sm text-light-on-surface mb-1">ATS Compatibility</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Quantify impact metrics in 3 experience bullets and standardize date formats.</p>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <h3 class="font-title text-title-sm text-light-on-surface mb-1">Projects &amp; Certifications</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Deploy a FastAPI + Kubernetes ML demo; consider AWS ML Specialty cert.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('app-sidebar');
+    document.getElementById('collapse-sidebar-btn').addEventListener('click', () => {
+      const collapsed = sidebar.classList.toggle('w-[76px]');
+      sidebar.classList.toggle('w-[260px]', !collapsed);
+      document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', collapsed));
+    });
+
+    document.getElementById('download-report-btn').addEventListener('click', () => {
+      document.getElementById('download-toast').classList.remove('hidden');
+    });
+
+    const roleF = document.getElementById('filter-role');
+    const locF = document.getElementById('filter-location');
+    const expF = document.getElementById('filter-exp');
+    const typeF = document.getElementById('filter-type');
+    function filterJobs() {
+      document.querySelectorAll('.job-card').forEach(card => {
+        const matchRole = roleF.value === 'all' || card.dataset.role === roleF.value;
+        const matchLoc = locF.value === 'all' || card.dataset.location === locF.value;
+        const matchExp = expF.value === 'all' || card.dataset.exp === expF.value;
+        const matchType = typeF.value === 'all' || card.dataset.type === typeF.value;
+        card.classList.toggle('hidden', !(matchRole && matchLoc && matchExp && matchType));
+      });
+    }
+    [roleF, locF, expF, typeF].forEach(sel => sel.addEventListener('change', filterJobs));
+
+    document.querySelectorAll('.role-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const active = pill.classList.contains('bg-light-primary');
+        pill.classList.toggle('bg-light-primary', !active);
+        pill.classList.toggle('text-light-on-primary', !active);
+        pill.classList.toggle('bg-light-surface-container', active);
+        pill.classList.toggle('text-light-on-surface', active);
+      });
+    });
+  </script>
+
+
+</body></html>

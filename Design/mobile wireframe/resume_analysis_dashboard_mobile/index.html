@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analysis Results — TekNova</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#38BDF8',
+        'on-accent': '#001E2C',
+        'accent-container': '#E3F3FF',
+        'on-accent-container': '#004C69',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D9E2FF',
+        'light-on-primary-container': '#0D1B36',
+        'light-secondary': '#5427E6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5DEFF',
+        'light-on-secondary-container': '#1B0063',
+        'light-tertiary': '#00668A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C4E7FF',
+        'light-on-tertiary-container': '#001E2C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#1E293B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#14213D',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B9C6EA',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-warning': '#EA580C',
+        'light-on-warning': '#212121',
+        'light-warning-container': '#FFEDD5',
+        'light-on-warning-container': '#7C2D12',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between">
+      <a href="../home-assistant-mobile/HomeAssistantMobile.html" aria-label="Back to Home" class="w-11 h-11 rounded-md flex items-center justify-center text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-headline text-title-md text-light-primary">Analysis Report</span>
+      <button type="button" aria-label="Download Report" class="w-11 h-11 rounded-md flex items-center justify-center text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">download</span>
+      </button>
+    </header>
+
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-lg">
+      <!-- File Status -->
+      <section class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-title-md text-light-on-surface">Alex_Rivera_Resume_2026.pdf</h1>
+          <span class="px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Completed</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="../home-assistant-mobile/HomeAssistantMobile.html" class="min-h-[44px] inline-flex items-center justify-center rounded border border-light-outline-variant font-label text-label-md text-light-on-surface">Re-upload</a>
+          <button type="button" class="min-h-[44px] inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary font-label text-label-md">Download Report</button>
+        </div>
+      </section>
+
+      <!-- Stacked Overview Metrics -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant">ATS Score</span>
+          <p class="font-headline text-headline-md text-light-on-surface tabular-nums">84/100</p>
+        </article>
+        <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Skill Match</span>
+          <p class="font-headline text-headline-md text-light-secondary tabular-nums">78%</p>
+        </article>
+        <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Skills Found</span>
+          <p class="font-headline text-headline-md text-light-on-surface tabular-nums">18</p>
+        </article>
+        <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Job Roles</span>
+          <p class="font-headline text-headline-md text-light-on-surface tabular-nums">7</p>
+        </article>
+      </section>
+
+      <!-- Skill Gap Analysis -->
+      <section id="skill-gap" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-lg text-light-on-surface">Skill Gap Analysis</h2>
+        <div class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-2">
+          <div class="flex justify-between font-label text-label-sm">
+            <span>Matched (78%)</span><span>Missing (22%)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-light-warning-container overflow-hidden">
+            <div class="h-full bg-light-success" style="width: 78%;"></div>
+          </div>
+        </div>
+        <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-2">
+          <h3 class="font-title text-title-sm text-light-on-surface">Matched Skills</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Python</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">PyTorch</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">SQL</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">FastAPI</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Docker</span>
+          </div>
+        </article>
+        <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-2">
+          <h3 class="font-title text-title-sm text-light-on-surface">Missing Skills</h3>
+          <div class="p-2.5 rounded bg-light-warning-container/40 border border-light-outline-variant">
+            <span class="font-title text-title-sm text-light-on-warning-container">Kubernetes</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Required by 68% of AI/ML Engineer postings for model serving.</p>
+          </div>
+          <div class="p-2.5 rounded bg-light-warning-container/40 border border-light-outline-variant">
+            <span class="font-title text-title-sm text-light-on-warning-container">MLflow / MLOps</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Essential for model versioning and experiment tracking.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Personalized Job Recommendations -->
+      <section id="jobs" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-lg text-light-on-surface">Recommended Jobs</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <select aria-label="Filter role" class="rounded-md border border-light-outline-variant bg-light-surface px-2 py-2 font-body text-body-sm">
+            <option>All Roles</option>
+            <option>AI/ML Engineer</option>
+            <option>Python Developer</option>
+          </select>
+          <select aria-label="Filter work type" class="rounded-md border border-light-outline-variant bg-light-surface px-2 py-2 font-body text-body-sm">
+            <option>Remote / Hybrid</option>
+            <option>Remote</option>
+            <option>Hybrid</option>
+          </select>
+        </div>
+        <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface">AI/ML Engineer</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">VectorScale Labs • Remote</p>
+            </div>
+            <span class="font-mono text-label-sm bg-light-success-container text-light-on-success-container px-2 py-0.5 rounded-full">92% Match</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Python, PyTorch, FastAPI • 2–4 yrs</p>
+          <button type="button" class="w-full min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-md">Apply Now</button>
+        </article>
+      </section>
+
+      <!-- Automatically Improve My Resume CTA -->
+      <a href="../resume-editor-mobile/ResumeEditorMobile.html" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+        <span>Automatically Improve My Resume</span>
+      </a>
+    </main>
+  </div>
+
+
+</body></html>

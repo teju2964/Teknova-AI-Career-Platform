@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Account Settings — TekNova</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#38BDF8',
+        'on-accent': '#001E2C',
+        'accent-container': '#E3F3FF',
+        'on-accent-container': '#004C69',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D9E2FF',
+        'light-on-primary-container': '#0D1B36',
+        'light-secondary': '#5427E6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5DEFF',
+        'light-on-secondary-container': '#1B0063',
+        'light-tertiary': '#00668A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C4E7FF',
+        'light-on-tertiary-container': '#001E2C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#1E293B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#14213D',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B9C6EA',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-warning': '#EA580C',
+        'light-on-warning': '#212121',
+        'light-warning-container': '#FFEDD5',
+        'light-on-warning-container': '#7C2D12',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Fixed Collapsible Left Sidebar -->
+    <aside id="app-sidebar" class="w-[260px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col justify-between p-gutter-md gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <a href="../home-assistant-desktop/HomeAssistantDesktop.html" class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcxJaM-hpxys54Fqq-WI-lG25mDYYIdb4oexVBtkQbL50EXOD3RdsV6pYffvZYuan_zghn2QeAu0RwCX_g1azOxpT9CM-GH5brw7-wMmXU53OedtM7Jtgh_5ccXnq11S1DNSHC3rMKrsZH10Ae5MOUqnI2BBAych1P22-wP-XW22DbsLZZxPl8k1E2KDdME5-rubuDfRQVhON1lsMwgOgerH55vMhfkGbzyyxNdJxnw5u8pS4F_PcbyKvW" alt="TekNova logo" class="w-8 h-8 rounded-md object-cover shrink-0">
+            <span class="sidebar-label font-headline text-title-md text-light-primary">TekNova</span>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../ai-chat-desktop/AiChatDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="sidebar-label">New Chat</span>
+          </a>
+          <div class="sidebar-label relative flex items-center">
+            <span class="material-symbols-outlined text-[16px] text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search History" aria-label="Search History" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-9 pr-gutter-sm py-1.5 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-accent focus:outline-none">
+          </div>
+        </div>
+
+        <nav aria-label="Tools" class="flex flex-col gap-1">
+          <span class="sidebar-label px-gutter-sm font-label text-label-sm text-light-outline uppercase">Tools</span>
+          <a href="../home-assistant-desktop/HomeAssistantDesktop.html" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span class="sidebar-label">Resume Analyzer</span>
+          </a>
+          <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+            <span class="sidebar-label">ATS Score Checker</span>
+          </a>
+          <a href="../resume-editor-desktop/ResumeEditorDesktop.html" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+            <span class="sidebar-label">AI Resume Optimizer</span>
+          </a>
+          <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html#skill-gap" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="sidebar-label">Skill Gap Analyzer</span>
+          </a>
+          <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html#job-recommendations" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+            <span class="sidebar-label">Job Recommendations</span>
+          </a>
+          <a href="../resume-editor-desktop/ResumeEditorDesktop.html#download-section" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_document</span>
+            <span class="sidebar-label">Resume Builder</span>
+          </a>
+          <a href="../ai-chat-desktop/AiChatDesktop.html" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+            <span class="sidebar-label">AI Career Assistant</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-label flex flex-col gap-1 pt-gutter-sm border-t border-light-outline-variant">
+          <span class="px-gutter-sm font-label text-label-sm text-light-outline uppercase">Recent History</span>
+          <a href="../ai-chat-desktop/AiChatDesktop.html" class="px-gutter-sm py-1 rounded hover:bg-light-surface-container font-body text-body-sm text-light-on-surface-variant">Recent Chats: AI/ML Gap</a>
+          <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html" class="px-gutter-sm py-1 rounded hover:bg-light-surface-container font-body text-body-sm text-light-on-surface-variant">Saved ATS Reports (84/100)</a>
+          <a href="../resume-editor-desktop/ResumeEditorDesktop.html" class="px-gutter-sm py-1 rounded hover:bg-light-surface-container font-body text-body-sm text-light-on-surface-variant">Optimized Resumes (v2)</a>
+        </div>
+      </div>
+
+      <!-- Bottom Profile & Account Section with Dropdown -->
+      <div class="relative pt-gutter-md border-t border-light-outline-variant">
+        <div id="profile-dropdown-menu" class="hidden absolute bottom-full left-0 right-0 mb-2 bg-light-surface border border-light-outline-variant rounded-lg shadow-lg p-1.5 flex flex-col gap-0.5 z-30">
+          <a href="#profile" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>My Profile</a>
+          <button type="button" onclick="document.getElementById(&#39;edit-profile-btn&#39;).click()" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface text-left"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>Edit Profile</button>
+          <a href="#settings" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">settings</span>Account Settings</a>
+          <a href="#change-password" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">key</span>Change Password</a>
+          <a href="#resumes" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">folder</span>My Uploaded Resumes</a>
+          <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">assessment</span>My Saved Reports</a>
+          <a href="../ai-chat-desktop/AiChatDesktop.html" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-surface-container font-label text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">help</span>Help and Support</a>
+          <div class="my-1 border-t border-light-outline-variant"></div>
+          <button id="open-logout-modal" type="button" class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-light-error-container/50 font-label text-label-sm text-light-error text-left"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>Logout</button>
+        </div>
+
+        <button id="profile-menu-btn" type="button" aria-expanded="false" class="w-full flex items-center justify-between gap-2 p-1.5 rounded-md bg-light-primary-container/50 hover:bg-light-surface-container transition-colors">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHFaBv6nR9qs6OmVVlL0q-XupjCP8qVUr5Rhzy0Ot_sY6PPf7JVQlWuvBA1PkhE9N5g5tGBndy-vXYLB4hRVRmib4KfIJE9XrUUSKlfAibPRKWxuLYlJWsJSgDLl5Xy9o_4gZFgXPTsefru4mV5Djl6xhRoEnXatfkMqilg2_Vwo06KbLUY_8XNCNIeLV3-LL9wnZ-B3_OoHP7IBiQOHRNBPG_JPSgos9819mb35yCtKD8KHlK" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+            <div class="sidebar-label flex flex-col text-left min-w-0">
+              <span class="font-title text-title-sm text-light-on-surface truncate">Alex Rivera</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant truncate">alex.rivera@teknova.ai</span>
+            </div>
+          </div>
+          <span class="sidebar-label material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Profile & Account Settings Workspace -->
+    <main class="flex-1 min-h-[1024px] p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-4xl mx-auto flex flex-col gap-gutter-lg">
+        <header id="profile" class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Profile &amp; Account Settings</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Manage your career profile, security credentials, preferences, and uploaded resumes.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="cancel-profile-btn" type="button" class="hidden px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface">Cancel</button>
+            <button id="edit-profile-btn" type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container font-label text-label-md text-light-on-surface">Edit Profile</button>
+            <button id="save-profile-btn" type="button" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Save Changes</button>
+          </div>
+        </header>
+
+        <div id="profile-saved-toast" role="status" class="hidden rounded-md bg-light-success-container text-light-on-success-container px-gutter-md py-gutter-sm font-body text-body-sm"></div>
+
+        <!-- PROFILE DETAILS -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHFaBv6nR9qs6OmVVlL0q-XupjCP8qVUr5Rhzy0Ot_sY6PPf7JVQlWuvBA1PkhE9N5g5tGBndy-vXYLB4hRVRmib4KfIJE9XrUUSKlfAibPRKWxuLYlJWsJSgDLl5Xy9o_4gZFgXPTsefru4mV5Djl6xhRoEnXatfkMqilg2_Vwo06KbLUY_8XNCNIeLV3-LL9wnZ-B3_OoHP7IBiQOHRNBPG_JPSgos9819mb35yCtKD8KHlK" alt="Alex Rivera" class="w-20 h-20 rounded-full object-cover border border-light-outline-variant">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Alex Rivera</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">ML Software Engineer • Mid-Level (3+ yrs)</p>
+              </div>
+            </div>
+            <label class="px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-label text-label-md text-light-on-surface cursor-pointer">
+              Upload Photo
+              <input type="file" accept="image/*" class="sr-only">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Full Name</span>
+              <input type="text" value="Alex Rivera" class="profile-field rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface" readonly>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Email Address</span>
+              <input type="email" value="alex.rivera@teknova.ai" class="profile-field rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface" readonly>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Education</span>
+              <input type="text" value="B.S. Computer Science, University of Washington" class="profile-field rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface" readonly>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Experience Level</span>
+              <select class="profile-field rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface" disabled>
+                <option>Entry Level (0–2 yrs)</option>
+                <option selected>Mid-Level (2–5 yrs)</option>
+                <option>Senior (5+ yrs)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 md:col-span-2">
+              <span class="font-label text-label-md text-light-on-surface">Technical Skills</span>
+              <input type="text" value="Python, PyTorch, SQL, FastAPI, Scikit-learn, Docker, Pandas, PostgreSQL" class="profile-field rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface" readonly>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Preferred Job Roles</span>
+              <input type="text" value="AI/ML Engineer, Python Developer, Data Engineer" class="profile-field rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface" readonly>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Preferred Job Locations</span>
+              <input type="text" value="San Francisco, Seattle, Remote" class="profile-field rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface" readonly>
+            </label>
+          </div>
+        </section>
+
+        <!-- UPLOADED RESUME HISTORY -->
+        <section id="resumes" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Uploaded Resume History</h2>
+          <div class="divide-y divide-light-outline-variant">
+            <div class="py-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-title text-title-sm text-light-on-surface">Alex_Rivera_Resume_2026.pdf</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Uploaded Dec 7, 2026 • Est. ATS: 84/100</p>
+              </div>
+              <a href="../resume-analysis-desktop/ResumeAnalysisDesktop.html" class="font-label text-label-md text-light-secondary hover:underline">Open Analysis</a>
+            </div>
+            <div class="py-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-title text-title-sm text-light-on-surface">Alex_Rivera_ML_CV.docx</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Uploaded Nov 19, 2026 • Est. ATS: 79/100</p>
+              </div>
+              <a href="../resume-editor-desktop/ResumeEditorDesktop.html" class="font-label text-label-md text-light-secondary hover:underline">Open in Optimizer</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACCOUNT SETTINGS -->
+        <section id="settings" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Account Settings</h2>
+
+          <!-- Change Password -->
+          <div id="change-password" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+            <input type="password" placeholder="Current Password" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm">
+            <input type="password" placeholder="New Password" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm">
+            <button type="button" onclick="document.getElementById(&#39;profile-saved-toast&#39;).textContent=&#39;Password updated successfully.&#39;;document.getElementById(&#39;profile-saved-toast&#39;).classList.remove(&#39;hidden&#39;);" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">Change Password</button>
+          </div>
+
+          <!-- Notification & Privacy Preferences -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-2">
+              <h3 class="font-title text-title-sm text-light-on-surface">Notification Preferences</h3>
+              <label class="flex items-center justify-between p-2.5 rounded bg-light-surface-container-low">
+                <span class="font-body text-body-sm">Weekly Job Match Alerts</span>
+                <input type="checkbox" checked class="rounded text-light-primary">
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded bg-light-surface-container-low">
+                <span class="font-body text-body-sm">ATS Score &amp; Skill Gap Updates</span>
+                <input type="checkbox" checked class="rounded text-light-primary">
+              </label>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="font-title text-title-sm text-light-on-surface">Privacy &amp; Connected Providers</h3>
+              <label class="flex items-center justify-between p-2.5 rounded bg-light-surface-container-low">
+                <span class="font-body text-body-sm">Keep Uploaded Resumes Private</span>
+                <input type="checkbox" checked class="rounded text-light-primary">
+              </label>
+              <div class="p-2.5 rounded bg-light-surface-container-low flex items-center justify-between">
+                <span class="font-body text-body-sm">Connected: Email &amp; Google OAuth</span>
+                <span class="font-label text-label-sm text-light-secondary">Configured</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delete Account -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-sm text-light-error">Delete Account</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Permanently remove your profile, uploaded resumes, and analysis reports.</p>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;logout-modal&#39;).classList.remove(&#39;hidden&#39;)" class="px-gutter-md py-2 rounded border border-light-error text-light-error hover:bg-light-error-container/40 font-label text-label-md">Delete Account</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Logout Confirmation Dialog -->
+  <div id="logout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-light-scrim/50 p-4">
+    <div class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg max-w-sm w-full shadow-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-title-lg text-light-on-surface">Confirm Logout</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant">Are you sure you want to end your TekNova session?</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancel-logout" type="button" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md">Cancel</button>
+        <a href="../login-desktop/LoginDesktop.html" onclick="try{sessionStorage.clear();}catch(_){}" class="px-4 py-2 rounded bg-light-error text-light-on-error font-label text-label-md">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('app-sidebar');
+    document.getElementById('collapse-sidebar-btn').addEventListener('click', () => {
+      const collapsed = sidebar.classList.toggle('w-[76px]');
+      sidebar.classList.toggle('w-[260px]', !collapsed);
+      document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', collapsed));
+    });
+
+    const pBtn = document.getElementById('profile-menu-btn');
+    const pMenu = document.getElementById('profile-dropdown-menu');
+    pBtn.addEventListener('click', () => {
+      const open = pMenu.classList.toggle('hidden');
+      pBtn.setAttribute('aria-expanded', !open);
+    });
+
+    document.getElementById('open-logout-modal').addEventListener('click', () => {
+      pMenu.classList.add('hidden');
+      document.getElementById('logout-modal').classList.remove('hidden');
+    });
+    document.getElementById('cancel-logout').addEventListener('click', () => {
+      document.getElementById('logout-modal').classList.add('hidden');
+    });
+
+    const fields = document.querySelectorAll('.profile-field');
+    const cancelBtn = document.getElementById('cancel-profile-btn');
+    const toast = document.getElementById('profile-saved-toast');
+    document.getElementById('edit-profile-btn').addEventListener('click', () => {
+      cancelBtn.classList.remove('hidden');
+      fields.forEach(f => { f.removeAttribute('readonly'); f.removeAttribute('disabled'); f.classList.remove('bg-light-surface-container-low'); });
+    });
+    cancelBtn.addEventListener('click', () => {
+      cancelBtn.classList.add('hidden');
+      fields.forEach(f => { if (f.tagName === 'SELECT') f.setAttribute('disabled', 'true'); else f.setAttribute('readonly', 'true'); f.classList.add('bg-light-surface-container-low'); });
+    });
+    document.getElementById('save-profile-btn').addEventListener('click', () => {
+      cancelBtn.classList.add('hidden');
+      fields.forEach(f => { if (f.tagName === 'SELECT') f.setAttribute('disabled', 'true'); else f.setAttribute('readonly', 'true'); f.classList.add('bg-light-surface-container-low'); });
+      toast.textContent = 'Profile changes saved successfully.';
+      toast.classList.remove('hidden');
+    });
+  </script>
+
+
+</body></html>
