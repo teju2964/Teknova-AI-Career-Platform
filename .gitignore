@@ -1,0 +1,14 @@
+
+# Temporary backup files
+*.backup
+*.backup-*
+*.before-logo-fix
+*.before-api-backup.html
+*.before-profile-logo-fix
+*.before-teknova-logo
+*.before-top-logo-fix
+*.logo-backup
+dashboard-code.txt
+frontend-code.txt
+
+*.backup.html
