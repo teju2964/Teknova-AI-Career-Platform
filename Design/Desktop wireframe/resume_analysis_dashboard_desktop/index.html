@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en"><head>
+﻿<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume Analysis Results — TekNova</title>
+  <title>Resume Analysis Results â€” TekNova</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -127,13 +127,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
 <body class="bg-light-background text-light-on-background font-body antialiased">
+<!-- RESUME UPLOAD FORM -->
+<section id="resume-upload-section" class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm mb-6">
+    <h2 class="text-xl font-bold text-slate-800 mb-2">Analyze Your Resume</h2>
+    <p class="text-sm text-slate-500 mb-4">Upload your resume and paste a job description to analyze your skills.</p>
+
+    <form id="resume-analysis-form" class="space-y-5">
+        <div>
+            <label for="resume-file" class="block text-sm font-semibold mb-2">Upload Resume (PDF or DOCX)</label>
+            <input type="file" id="resume-file" name="resume" accept=".pdf,.docx" required class="w-full border border-slate-300 rounded-lg p-3">
+            <p class="text-xs text-slate-500 mt-2">PDF or DOCX, maximum 5 MB.</p>
+        </div>
+
+        <div>
+            <label for="job-description" class="block text-sm font-semibold mb-2">Target Job Description</label>
+            <textarea id="job-description" rows="6" placeholder="Paste the job description here..." class="w-full border border-slate-300 rounded-lg p-3"></textarea>
+        </div>
+
+        <button type="submit" id="analyze-resume-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg">
+            Analyze My Resume
+        </button>
+
+        <p id="analysis-status" class="text-sm text-slate-600" role="status"></p>
+    </form>
+
+    <div id="analysis-results" class="hidden mt-6 border-t pt-5">
+        <h3 class="text-lg font-bold mb-3">Resume Analysis Results</h3>
+        <p class="font-semibold">Skills Identified:</p>
+        <p id="identified-skills-count">0</p>
+        <div id="identified-skills" class="flex flex-wrap gap-2 mt-2"></div>
+        <p class="font-semibold mt-4">Missing Skills:</p>
+        <div id="missing-skills" class="flex flex-wrap gap-2 mt-2"></div>
+        <p class="font-semibold mt-4">Job Match:</p>
+        <p id="job-match-percentage">--</p>
+    </div>
+</section>
+<!-- END RESUME UPLOAD FORM -->
+
   <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- Fixed Collapsible Left Sidebar -->
     <aside id="app-sidebar" class="w-[260px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col justify-between p-gutter-md gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
           <a href="../home-assistant-desktop/HomeAssistantDesktop.html" class="flex items-center gap-gutter-sm">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcxJaM-hpxys54Fqq-WI-lG25mDYYIdb4oexVBtkQbL50EXOD3RdsV6pYffvZYuan_zghn2QeAu0RwCX_g1azOxpT9CM-GH5brw7-wMmXU53OedtM7Jtgh_5ccXnq11S1DNSHC3rMKrsZH10Ae5MOUqnI2BBAych1P22-wP-XW22DbsLZZxPl8k1E2KDdME5-rubuDfRQVhON1lsMwgOgerH55vMhfkGbzyyxNdJxnw5u8pS4F_PcbyKvW" alt="TekNova logo" class="w-8 h-8 rounded-md object-cover shrink-0">
+            <img src="../../../assets/teknova-logo.png" alt="TekNova logo" class="w-8 h-8 rounded-md object-cover shrink-0">
             <span data-design-text-token="title-md" class="sidebar-label font-headline text-title-md text-light-primary">TekNova</span>
           </a>
           <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
@@ -219,7 +256,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <button id="profile-menu-btn" type="button" onclick="document.getElementById(&#39;profile-dropdown-menu&#39;).classList.toggle(&#39;hidden&#39;)" aria-expanded="false" class="w-full flex items-center justify-between gap-2 p-1.5 rounded-md hover:bg-light-surface-container transition-colors">
           <div class="flex items-center gap-2 min-w-0">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHFaBv6nR9qs6OmVVlL0q-XupjCP8qVUr5Rhzy0Ot_sY6PPf7JVQlWuvBA1PkhE9N5g5tGBndy-vXYLB4hRVRmib4KfIJE9XrUUSKlfAibPRKWxuLYlJWsJSgDLl5Xy9o_4gZFgXPTsefru4mV5Djl6xhRoEnXatfkMqilg2_Vwo06KbLUY_8XNCNIeLV3-LL9wnZ-B3_OoHP7IBiQOHRNBPG_JPSgos9819mb35yCtKD8KHlK" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+            <img src="../../../assets/teknova-logo.png" alt="TekNova Logo" class="w-9 h-9 object-contain shrink-0 bg-white rounded-md">
             <div class="sidebar-label flex flex-col text-left min-w-0">
               <span class="font-title text-title-sm text-light-on-surface truncate">Alex Rivera</span>
               <span class="font-body text-body-sm text-light-outline truncate">alex.rivera@teknova.ai</span>
@@ -247,7 +284,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   Analysis Completed
                 </span>
               </div>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Analyzed 2 minutes ago • Target Track: AI/ML &amp; Python Engineering</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Analyzed 2 minutes ago â€¢ Target Track: AI/ML &amp; Python Engineering</p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-gutter-sm">
@@ -365,25 +402,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div>
                 <h3 class="font-title text-title-md text-light-on-surface mb-1">Education</h3>
                 <p class="font-title text-title-sm text-light-on-surface">B.S. in Computer Science</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant">University of Washington • 2019 – 2023</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">University of Washington â€¢ 2019 â€“ 2023</p>
               </div>
               <div class="pt-gutter-sm border-t border-light-outline-variant">
                 <h3 class="font-title text-title-md text-light-on-surface mb-2">Experience &amp; Internships</h3>
                 <ul class="flex flex-col gap-gutter-sm">
                   <li>
-                    <p class="font-title text-title-sm text-light-on-surface">ML Software Engineer • DataPulse</p>
-                    <p class="font-body text-body-sm text-light-on-surface-variant">2023 – Present • Built Python/FastAPI inference services</p>
+                    <p class="font-title text-title-sm text-light-on-surface">ML Software Engineer â€¢ DataPulse</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">2023 â€“ Present â€¢ Built Python/FastAPI inference services</p>
                   </li>
                   <li>
-                    <p class="font-title text-title-sm text-light-on-surface">Data Science Intern • CloudMetrics</p>
-                    <p class="font-body text-body-sm text-light-on-surface-variant">Summer 2022 • Automated SQL &amp; Pandas reporting</p>
+                    <p class="font-title text-title-sm text-light-on-surface">Data Science Intern â€¢ CloudMetrics</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Summer 2022 â€¢ Automated SQL &amp; Pandas reporting</p>
                   </li>
                 </ul>
               </div>
               <div class="pt-gutter-sm border-t border-light-outline-variant">
                 <h3 class="font-title text-title-md text-light-on-surface mb-1">Projects &amp; Certifications</h3>
-                <p class="font-body text-body-sm text-light-on-surface-variant">• Semantic Resume Matcher (PyTorch + FAISS)</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant">• AWS Certified Cloud Practitioner (2024)</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">â€¢ Semantic Resume Matcher (PyTorch + FAISS)</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">â€¢ AWS Certified Cloud Practitioner (2024)</p>
               </div>
             </article>
           </div>
@@ -489,8 +526,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </select>
               <select id="filter-exp" aria-label="Filter by experience" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
                 <option value="all">Any Experience</option>
-                <option value="Entry">0–2 yrs</option>
-                <option value="Mid">2–4 yrs</option>
+                <option value="Entry">0â€“2 yrs</option>
+                <option value="Mid">2â€“4 yrs</option>
                 <option value="Senior">4+ yrs</option>
               </select>
               <select id="filter-type" aria-label="Filter by work type" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
@@ -512,9 +549,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <span class="font-mono text-label-sm bg-light-success-container text-light-on-success-container px-2.5 py-1 rounded-full tabular-nums">92% Match</span>
                 </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant">Python • PyTorch • FastAPI • Docker</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Python â€¢ PyTorch â€¢ FastAPI â€¢ Docker</p>
                 <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
-                  <span>San Francisco, CA</span><span>•</span><span>Remote</span><span>•</span><span>2–4 yrs</span>
+                  <span>San Francisco, CA</span><span>â€¢</span><span>Remote</span><span>â€¢</span><span>2â€“4 yrs</span>
                 </div>
               </div>
               <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
@@ -529,9 +566,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <span class="font-mono text-label-sm bg-light-success-container text-light-on-success-container px-2.5 py-1 rounded-full tabular-nums">89% Match</span>
                 </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant">Python • FastAPI • PostgreSQL • CI/CD</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Python â€¢ FastAPI â€¢ PostgreSQL â€¢ CI/CD</p>
                 <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
-                  <span>Seattle, WA</span><span>•</span><span>Hybrid</span><span>•</span><span>2–4 yrs</span>
+                  <span>Seattle, WA</span><span>â€¢</span><span>Hybrid</span><span>â€¢</span><span>2â€“4 yrs</span>
                 </div>
               </div>
               <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
@@ -546,9 +583,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <span class="font-mono text-label-sm bg-light-success-container text-light-on-success-container px-2.5 py-1 rounded-full tabular-nums">86% Match</span>
                 </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant">PyTorch • Scikit-learn • SQL • Kubernetes</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">PyTorch â€¢ Scikit-learn â€¢ SQL â€¢ Kubernetes</p>
                 <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
-                  <span>New York, NY</span><span>•</span><span>Hybrid</span><span>•</span><span>2–4 yrs</span>
+                  <span>New York, NY</span><span>â€¢</span><span>Hybrid</span><span>â€¢</span><span>2â€“4 yrs</span>
                 </div>
               </div>
               <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
@@ -563,9 +600,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <span class="font-mono text-label-sm bg-light-primary-container text-light-on-primary-container px-2.5 py-1 rounded-full tabular-nums">82% Match</span>
                 </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant">Python • Pandas • SQL • Spark</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Python â€¢ Pandas â€¢ SQL â€¢ Spark</p>
                 <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
-                  <span>Austin, TX</span><span>•</span><span>Remote</span><span>•</span><span>2–4 yrs</span>
+                  <span>Austin, TX</span><span>â€¢</span><span>Remote</span><span>â€¢</span><span>2â€“4 yrs</span>
                 </div>
               </div>
               <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
@@ -580,9 +617,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <span class="font-mono text-label-sm bg-light-primary-container text-light-on-primary-container px-2.5 py-1 rounded-full tabular-nums">80% Match</span>
                 </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant">SQL • Python • Pandas • BI Dashboards</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">SQL â€¢ Python â€¢ Pandas â€¢ BI Dashboards</p>
                 <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
-                  <span>Seattle, WA</span><span>•</span><span>On-site</span><span>•</span><span>0–2 yrs</span>
+                  <span>Seattle, WA</span><span>â€¢</span><span>On-site</span><span>â€¢</span><span>0â€“2 yrs</span>
                 </div>
               </div>
               <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
@@ -597,9 +634,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <span class="font-mono text-label-sm bg-light-primary-container text-light-on-primary-container px-2.5 py-1 rounded-full tabular-nums">79% Match</span>
                 </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant">Python • TypeScript • REST APIs • Docker</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Python â€¢ TypeScript â€¢ REST APIs â€¢ Docker</p>
                 <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
-                  <span>San Francisco, CA</span><span>•</span><span>Remote</span><span>•</span><span>2–4 yrs</span>
+                  <span>San Francisco, CA</span><span>â€¢</span><span>Remote</span><span>â€¢</span><span>2â€“4 yrs</span>
                 </div>
               </div>
               <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
@@ -614,9 +651,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <span class="font-mono text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums">74% Match</span>
                 </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant">SQL • Data Modeling • Stakeholder Reporting</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">SQL â€¢ Data Modeling â€¢ Stakeholder Reporting</p>
                 <div class="flex flex-wrap gap-2 text-body-sm text-light-outline">
-                  <span>New York, NY</span><span>•</span><span>Hybrid</span><span>•</span><span>4+ yrs</span>
+                  <span>New York, NY</span><span>â€¢</span><span>Hybrid</span><span>â€¢</span><span>4+ yrs</span>
                 </div>
               </div>
               <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Apply Now</button>
@@ -732,4 +769,158 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<!-- TEKNOVA-RESUME-API-INTEGRATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const API_BASE = "http://127.0.0.1:5000";
+
+    const form = document.getElementById("resume-analysis-form");
+    const fileInput = document.getElementById("resume-file");
+    const jobInput = document.getElementById("job-description");
+    const button = document.getElementById("analyze-resume-btn");
+    const status = document.getElementById("analysis-status");
+    const results = document.getElementById("analysis-results");
+    const skillsContainer = document.getElementById("identified-skills");
+    const missingContainer = document.getElementById("missing-skills");
+    const skillCount = document.getElementById("identified-skills-count");
+    const matchPercentage = document.getElementById("job-match-percentage");
+
+    if (!form || !fileInput || !jobInput) {
+        console.error("Resume analysis form elements not found.");
+        return;
+    }
+
+    function showSkills(container, skills, colorClass) {
+        container.replaceChildren();
+
+        if (!skills || skills.length === 0) {
+            container.textContent = "None identified.";
+            return;
+        }
+
+        skills.forEach(function (skill) {
+            const badge = document.createElement("span");
+            badge.className = "inline-block px-3 py-1 rounded-full text-sm " + colorClass;
+            badge.textContent = skill;
+            container.appendChild(badge);
+        });
+    }
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const file = fileInput.files[0];
+        const jobDescription = jobInput.value.trim();
+
+        if (!file) {
+            status.textContent = "Please select your resume.";
+            return;
+        }
+
+        if (!file.name.toLowerCase().endsWith(".pdf") &&
+            !file.name.toLowerCase().endsWith(".docx")) {
+            status.textContent = "Only PDF and DOCX files are supported.";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            status.textContent = "File must be smaller than 5 MB.";
+            return;
+        }
+
+        if (!jobDescription) {
+            status.textContent = "Please paste the target job description.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Analyzing...";
+        status.textContent = "Uploading your resume...";
+        results.classList.add("hidden");
+
+        try {
+            const formData = new FormData();
+            formData.append("resume", file);
+
+            const uploadResponse = await fetch(
+                API_BASE + "/api/upload-resume",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            const uploadData = await uploadResponse.json();
+
+            if (!uploadResponse.ok) {
+                throw new Error(uploadData.error || "Resume upload failed.");
+            }
+
+            status.textContent = "Resume uploaded. Analyzing job requirements...";
+
+            const analysisResponse = await fetch(
+                API_BASE + "/api/analyze",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        resume_text: uploadData.extracted_text,
+                        job_description: jobDescription
+                    })
+                }
+            );
+
+            const analysisData = await analysisResponse.json();
+
+            if (!analysisResponse.ok) {
+                throw new Error(analysisData.error || "Analysis failed.");
+            }
+
+            skillCount.textContent = analysisData.resume_skills.length;
+
+            showSkills(
+                skillsContainer,
+                analysisData.resume_skills,
+                "bg-blue-100 text-blue-800"
+            );
+
+            showSkills(
+                missingContainer,
+                analysisData.missing_skills,
+                "bg-red-100 text-red-800"
+            );
+
+            matchPercentage.textContent =
+                analysisData.match_percentage + "%";
+
+            results.classList.remove("hidden");
+
+            status.textContent =
+                "Analysis completed! " + analysisData.recommendation + ".";
+
+        } catch (error) {
+            console.error("Resume analysis error:", error);
+            status.textContent =
+                "Error: " + error.message +
+                " Make sure your Flask backend is running.";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Analyze My Resume";
+        }
+    });
+});
+</script>
+<!-- END TEKNOVA-RESUME-API-INTEGRATION -->
 </body></html>
+
+
+in n8n there are 2 pooints 
+trigger and node
+triggar to start a task
+node: processing units inside n8n whch receives and proces data
+trigger plus node = workflow
+
+
+

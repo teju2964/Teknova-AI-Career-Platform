@@ -1,0 +1,45 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf4ff"/>
+      <stop offset="1" stop-color="#d8e8ff"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" rx="34" fill="url(#bg)"/>
+  <circle cx="1010" cy="120" r="90" fill="#bfdbfe" opacity=".55"/>
+  <circle cx="170" cy="590" r="110" fill="#c7d2fe" opacity=".45"/>
+  <rect x="250" y="90" width="700" height="520" rx="28" fill="#8ba9d6" opacity=".22"/>
+  <rect x="220" y="65" width="700" height="520" rx="28" fill="url(#card)" stroke="#cbdaf0" stroke-width="5"/>
+  <rect x="220" y="65" width="700" height="70" rx="28" fill="#162442"/>
+  <circle cx="260" cy="100" r="9" fill="#38bdf8"/>
+  <circle cx="290" cy="100" r="9" fill="#93c5fd"/>
+  <circle cx="320" cy="100" r="9" fill="#fff" opacity=".7"/>
+  <rect x="270" y="175" width="265" height="350" rx="18" fill="#eaf1fc"/>
+  <circle cx="400" cy="260" r="58" fill="#93c5fd"/>
+  <circle cx="400" cy="244" r="25" fill="#24416f"/>
+  <path d="M350 310q50-60 100 0v20H350z" fill="#24416f"/>
+  <rect x="315" y="360" width="170" height="13" rx="6" fill="#8ca8ce"/>
+  <rect x="340" y="390" width="120" height="11" rx="5" fill="#bdcce1"/>
+  <rect x="330" y="435" width="140" height="45" rx="12" fill="#dbeafe"/>
+  <text x="400" y="464" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle" fill="#1d4ed8">PROFILE</text>
+  <rect x="570" y="175" width="290" height="145" rx="18" fill="#fff" stroke="#dbe5f3" stroke-width="3"/>
+  <text x="600" y="215" font-family="Arial" font-size="22" font-weight="bold" fill="#172b4d">Resume Score</text>
+  <circle cx="710" cy="265" r="34" fill="none" stroke="#dbeafe" stroke-width="12"/>
+  <path d="M710 231a34 34 0 1 1-32 46" fill="none" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/>
+  <text x="710" y="272" font-family="Arial" font-size="22" font-weight="bold" text-anchor="middle" fill="#172b4d">AI</text>
+  <rect x="570" y="345" width="290" height="180" rx="18" fill="#fff" stroke="#dbe5f3" stroke-width="3"/>
+  <text x="600" y="385" font-family="Arial" font-size="22" font-weight="bold" fill="#172b4d">Skill Analysis</text>
+  <rect x="600" y="410" width="210" height="13" rx="6" fill="#dbeafe"/>
+  <rect x="600" y="410" width="165" height="13" rx="6" fill="#2563eb"/>
+  <rect x="600" y="445" width="210" height="13" rx="6" fill="#dbeafe"/>
+  <rect x="600" y="445" width="125" height="13" rx="6" fill="#38bdf8"/>
+  <rect x="600" y="480" width="210" height="13" rx="6" fill="#dbeafe"/>
+  <rect x="600" y="480" width="185" height="13" rx="6" fill="#6366f1"/>
+  <circle cx="970" cy="440" r="62" fill="#2563eb"/>
+  <path d="M970 405v70M935 440h70" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M970 330l13 25 28 4-20 19 5 27-26-13-25 13 5-27-20-19 28-4z" fill="#fbbf24"/>
+</svg>
